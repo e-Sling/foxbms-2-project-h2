@@ -1315,6 +1315,11 @@ class create_version_source(Task.Task):  # pylint: disable=invalid-name
             "--dirty",
             "--tags",
         ]
+        if self.env.VERSION != "x.y.z":
+            # Select the configured foxBMS release when project tags coexist.
+            cmd.extend(
+                ["--match", f"v{self.env.VERSION}", "--match", f"gh-{self.env.VERSION}"]
+            )
         describe_output, _ = self.generator.bld.cmd_and_log(
             cmd,
             quiet=Context.BOTH,

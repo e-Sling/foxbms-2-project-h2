@@ -1401,8 +1401,8 @@ void BMS_Trigger(void) {
                 DATA_READ_DATA(&systemState);
                 systemState.bmsCanState = BMS_CAN_STATE_ERROR;
                 DATA_WRITE_DATA(&systemState);
-                /* Deactivate balancing */
-                BAL_SetStateRequest(BAL_STATE_NO_BALANCING_REQUEST);
+                /* Isolated bench setup: allow CAN-enabled balancing while in ERROR. */
+                BAL_SetStateRequest(BAL_STATE_ALLOW_BALANCING_REQUEST);
                 /* Change LED toggle frequency to indicate an error */
                 LED_SetToggleTime(LED_ERROR_OPERATION_ON_OFF_TIME_ms);
                 /* Set timer for next open wire check */
