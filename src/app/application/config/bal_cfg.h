@@ -72,22 +72,22 @@
 #define BAL_STATEMACH_BALANCING_TIME_100ms (10u)
 
 /** default value for the BAL voltage threshold */
-#define BAL_DEFAULT_THRESHOLD_mV (100)
+#define BAL_DEFAULT_THRESHOLD_mV (20)
 
 /** maximum value that BAL voltage threshold may take */
 #define BAL_MAXIMUM_THRESHOLD_mV (200)
 
 /** minimum value that BAL voltage threshold may take */
-#define BAL_MINIMUM_THRESHOLD_mV (10)
+#define BAL_MINIMUM_THRESHOLD_mV (1)
 
 /** BAL hysteresis for voltage threshold when balancing was finished in mV */
-#define BAL_HYSTERESIS_mV (100)
+#define BAL_HYSTERESIS_mV (2)
 
 /** BAL lower voltage limit in mV */
-#define BAL_LOWER_VOLTAGE_LIMIT_mV (3000)
+#define BAL_LOWER_VOLTAGE_LIMIT_mV (3300)
 
 /** BAL upper temperature limit in deci &deg;C */
-#define BAL_UPPER_TEMPERATURE_LIMIT_ddegC (400)
+#define BAL_UPPER_TEMPERATURE_LIMIT_ddegC (350)
 
 /*========== Extern Constant and Variable Declarations ======================*/
 

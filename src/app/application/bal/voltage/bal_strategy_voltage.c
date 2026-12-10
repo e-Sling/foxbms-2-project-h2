@@ -128,10 +128,6 @@ static bool BAL_ActivateBalancing(void) {
 
     DATA_READ_DATA(&cellVoltage, &minMax);
 
-    /* Cellsius: moved here to compare the cells with the set BAL threshold */
-    /* set without hysteresis so that we now balance all cells that are below the initial threshold */
-    bal_state.balancingThreshold = BAL_GetBalancingThreshold_mV();
-
     for (uint8_t s = 0u; s < BS_NR_OF_STRINGS; s++) {
         int16_t min              = minMax.minimumCellVoltage_mV[s];
         uint16_t nrBalancedCells = 0u;
@@ -140,8 +136,10 @@ static bool BAL_ActivateBalancing(void) {
                 if (cellVoltage.cellVoltage_mV[s][m][cb] > (min + bal_state.balancingThreshold)) {
                     bal_balancing.activateBalancing[s][m][cb] = true;
                     finished                                  = false;
-                    bal_state.active                          = true;
-                    bal_balancing.enableBalancing             = true;
+                    /* set without hysteresis so that we now balance all cells that are below the initial threshold */
+                    bal_state.balancingThreshold  = BAL_GetBalancingThreshold_mV();
+                    bal_state.active              = true;
+                    bal_balancing.enableBalancing = true;
                     nrBalancedCells++;
                 } else {
                     bal_balancing.activateBalancing[s][m][cb] = false;
